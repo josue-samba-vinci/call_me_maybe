@@ -1,8 +1,10 @@
 import sys
 import json
-from typing import Any
+from llm_sdk import Small_LLM_Model
+from src.utils import read_file
 from pydantic import ValidationError
 from src.models import Prompt, Function
+from src.vocab import load_vocab
 
 
 def arg_parser() -> dict[str, str] | None:
@@ -48,11 +50,6 @@ def flag(arg: str) -> bool:
     return True
 
 
-def read_file(path: str) -> Any:
-    with open(path, "r") as f:
-        return json.load(f)
-
-
 def main() -> None:
     args = arg_parser()
     if args is None:
@@ -83,8 +80,13 @@ def main() -> None:
     except ValidationError as e:
         print(f"One of the element is not a dict : {e}", file=sys.stderr)
         sys.exit(1)
-    print(prompts)
-    print(functions)
+    try:
+        model = Small_LLM_Model()
+        vocab = load_vocab(model.get_path_to_vocab_file())
+    except Exception as e:
+        print(f"Error while loading the model : {e}")
+        sys.exit(1)
+    print(repr(vocab[14990]), repr(vocab[1879]))
 
 
 if __name__ == "__main__":

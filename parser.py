@@ -4,7 +4,7 @@ import sys
 def arg_parser() -> dict:
     print(sys.argv)
     relation: dict = {}
-    relation = {"--functions_definition": 
+    relation = {"--functions_definition":
                 "data/input/functions_definition.json",
                 "--input": "data/input/function_calling_tests.json",
                 "--output": "data/output/function_calls.json"}
@@ -12,7 +12,7 @@ def arg_parser() -> dict:
     if len(sys.argv) > 1:
         contained: list[str] = []
         i: int = 1
-    relation = {"--functions_definition": 
+    relation = {"--functions_definition":
                 "data/input/functions_definition.json",
                 "--input": "data/input/function_calling_tests.json",
                 "--output": "data/output/function_calls.json"}
