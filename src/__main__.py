@@ -1,10 +1,12 @@
 import sys
 import json
+import numpy as np
 from llm_sdk import Small_LLM_Model
 from src.utils import read_file
 from pydantic import ValidationError
 from src.models import Prompt, Function
 from src.vocab import load_vocab, byte_decoder
+from src.decoder import build_prompt
 
 
 def arg_parser() -> dict[str, str] | None:
@@ -88,6 +90,17 @@ def main() -> None:
         sys.exit(1)
     print(repr(vocab[14990]), repr(vocab[1879]))
     byte_decoder()
+    text = build_prompt(prompts[0].prompt, functions)
+    ids = model.encode(text).tolist()[0]
+    print(len(ids), ids[-5:])
+    print([vocab[i] for i in ids[-5:]])
+    logits = model.get_logits_from_input_ids(ids)
+    print(len(logits))
+    scores = np.array(logits)
+
+    best = np.argsort(scores)[-50:][::-1]
+    for i in best:
+        print(i, repr(vocab.get(int(i), "<special>")), scores[i])
 
 
 if __name__ == "__main__":

@@ -21,3 +21,7 @@ dev = [
     "flake8>=7.4.1",
     "mypy>=2.5.0",
 ]
+
+[[tool.mypy.overrides]]
+module = "llm_sdk.*"
+ignore_errors = true
