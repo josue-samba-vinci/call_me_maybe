@@ -4,7 +4,7 @@ from llm_sdk import Small_LLM_Model
 from src.utils import read_file
 from pydantic import ValidationError
 from src.models import Prompt, Function
-from src.vocab import load_vocab
+from src.vocab import load_vocab, byte_decoder
 
 
 def arg_parser() -> dict[str, str] | None:
@@ -87,6 +87,7 @@ def main() -> None:
         print(f"Error while loading the model : {e}")
         sys.exit(1)
     print(repr(vocab[14990]), repr(vocab[1879]))
+    byte_decoder()
 
 
 if __name__ == "__main__":
